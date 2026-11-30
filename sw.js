@@ -2,7 +2,7 @@
    - the files named with a hash (assets/…) are immutable: cache first
    - the page itself (index.html) is network first (so a new release is picked up) with a short wait, then the saved copy
    - data (Supabase) and everything on other websites is NOT touched here (the app has its own data cache) */
-const VER = 'mx36orev-eb2db94a', PRE = ["./","index.html","assets/style.afc8caa2.css","assets/app.c45d9f60.js","assets/supabase.34035ac7.js","assets/inter-latin.f11d729b.woff2","assets/jakarta-latin.a389d97d.woff2","manifest.webmanifest"], KEEP = 2;
+const VER = 'mx167xcz-c7602f86', PRE = ["./","index.html","assets/style.e002ed6c.css","assets/app.639591b6.js","assets/supabase.34035ac7.js","assets/inter-latin.f11d729b.woff2","assets/jakarta-latin.a389d97d.woff2","manifest.webmanifest"], KEEP = 2;
 self.addEventListener('install', e => e.waitUntil(caches.open('li-' + VER).then(c => c.addAll(PRE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const mine = 'li-' + VER, all = (await caches.keys()).filter(k => k.startsWith('li-') && k !== mine).sort().reverse();
